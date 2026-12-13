@@ -30,23 +30,31 @@ function render(){
  $('stats').innerHTML=[['TOTAL SALES',money(s.actual)],['SALES TARGET',money(s.target)],['VARIANCE',(s.gap>0?'+':'')+money(s.gap),tone(s.gap)],['ATTAINMENT',pct(s.rate),tone(s.gap)]].map(([label,value,c])=>'<div class="metric"><span>'+label+'</span><strong class="'+(c||'')+'">'+value+'</strong></div>').join('')
  const rank=$('rank')
  rank.replaceChildren()
- for(const [index,r] of regions.entries()){
+ const scale=Math.max(1.2,...regions.map(r=>r.rate))
+ for(const r of regions){
   const line=document.createElement('div')
   line.className='region'
-  const position=document.createElement('span')
-  position.className='position'
-  position.textContent=String(index+1).padStart(2,'0')
   const label=document.createElement('div')
+  label.className='row'
   const name=document.createElement('b')
   name.textContent=r.name
   const gap=document.createElement('div')
   gap.className='muted'
   gap.textContent=r.gap===0?'On target':money(Math.abs(r.gap))+(r.gap>0?' above target':' below target')
-  label.append(name,gap)
+
   const rate=document.createElement('strong')
   rate.className=tone(r.gap)
   rate.textContent=pct(r.rate)
-  line.append(position,label,rate)
+  label.append(name,rate)
+  const meter=document.createElement('div')
+  meter.className='meter'
+  const bar=document.createElement('div')
+  if(r.gap<0)bar.className='below'
+  bar.style.width=r.rate/scale*100+'%'
+  const marker=document.createElement('i')
+  marker.style.left=100/scale+'%'
+  meter.append(bar,marker)
+  line.append(label,meter,gap)
   rank.append(line)
  }
  const low=regions.at(-1)

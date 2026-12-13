@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ledgerline · Sales performance</title>
-<link rel=stylesheet href="style.css">
+<link rel=stylesheet href="style.css?v=3">
 <header><div class="wrap row"><a href="../" aria-label="Back to portfolio"><svg width="29" height="26" viewBox="0 0 29 26" fill="#ff8150"><path d="M0 25V15L7 11V25ZM10 25V10L17 6V25ZM20 25V5L27 1V25Z"/></svg> Ledgerline</a><span class="muted">Sales reporting</span><span class="push" id="source">Sample data</span><button id="upload">Import CSV</button></div></header>
 <dialog><form method="dialog"><button class="push">Close</button></form><h2>Use your own data</h2><p>Choose a UTF-8 CSV file with four columns in this order. Use one row per month and region, with plain USD amounts and no thousands separators.</p><pre>month,region,actual,target
 2026-01,North,10200,11000</pre><p>Data stays in this tab. Refresh to restore the sample. Limit 1 MB and 5,000 records.</p><p><a href="sample.csv" download>Download sample CSV ↓</a></p><input type="file" id="file" accept=".csv,text/csv" aria-label="Sales CSV"><p role=alert id="error"></p></dialog>
@@ -14,4 +14,4 @@
 <p id="insight"></p>
 <section class="detail"><div class="row"><h2>Breakdown</h2><span id="count" class="push muted"></span></div><div class="scroll"><table><thead><tr><th>Month</th><th>Region</th><th>Sales</th><th>Target</th><th>Variance</th><th>Attainment</th></tr></thead><tbody></tbody></table></div></section>
 <footer>Ledgerline &nbsp; / &nbsp; <a href="../">family36 portfolio ↗</a> &nbsp; · &nbsp; Values in USD. Missing months are excluded. Attainment is total sales divided by total target.</footer>
-</main><script type=module src="app.mjs"></script></html>
+</main><script type=module src="app.mjs?v=3"></script></html>
