@@ -28,8 +28,27 @@ function render(){
  const s=total(filtered),months=group(filtered,'month'),regions=group(filtered,'region').sort((a,b)=>b.rate-a.rate)
  $('range').textContent=months.length+' reported month'+(months.length===1?'':'s')+' · '+$('year').value
  $('stats').innerHTML=[['TOTAL SALES',money(s.actual)],['SALES TARGET',money(s.target)],['VARIANCE',(s.gap>0?'+':'')+money(s.gap),tone(s.gap)],['ATTAINMENT',pct(s.rate),tone(s.gap)]].map(([label,value,c])=>'<div class="metric"><span>'+label+'</span><strong class="'+(c||'')+'">'+value+'</strong></div>').join('')
- const scale=Math.max(1.2,...regions.map(r=>r.rate))
- $('rank').innerHTML=regions.map(r=>'<div class="region"><div class="row"><b>'+r.name+'</b><b class="push '+tone(r.gap)+'">'+pct(r.rate)+'</b></div><div class="meter"><div class="'+(r.gap<0?'below':'')+'" style="width:'+r.rate/scale*100+'%"></div><i style="left:'+100/scale+'%"></i></div></div>').join('')
+ const rank=$('rank')
+ rank.replaceChildren()
+ for(const [index,r] of regions.entries()){
+  const line=document.createElement('div')
+  line.className='region'
+  const position=document.createElement('span')
+  position.className='position'
+  position.textContent=String(index+1).padStart(2,'0')
+  const label=document.createElement('div')
+  const name=document.createElement('b')
+  name.textContent=r.name
+  const gap=document.createElement('div')
+  gap.className='muted'
+  gap.textContent=r.gap===0?'On target':money(Math.abs(r.gap))+(r.gap>0?' above target':' below target')
+  label.append(name,gap)
+  const rate=document.createElement('strong')
+  rate.className=tone(r.gap)
+  rate.textContent=pct(r.rate)
+  line.append(position,label,rate)
+  rank.append(line)
+ }
  const low=regions.at(-1)
  $('insight').textContent=(s.gap===0?'Sales matched the target.':'Sales finished '+money(Math.abs(s.gap))+(s.gap>0?' above':' below')+' target.')+' '+(regions.length===1?'':regions[0].name+' led at '+pct(regions[0].rate)+' of target. '+(low.gap<0?low.name+' fell short by '+money(-low.gap)+'.':'All regions met their targets.'))
  $('count').textContent=filtered.length+' records'
